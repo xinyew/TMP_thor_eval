@@ -80,6 +80,18 @@
   .gallery figure{margin:0}
   .glabel{font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:34px 0 2px}
   .cite{font-size:.9rem; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-top:18px}
+  /* my-role blocks */
+  .rolewrap{margin-top:22px; display:grid; gap:14px}
+  .role{border:1px solid var(--line); border-left:4px solid var(--muted); border-radius:10px; padding:16px 20px; background:var(--card)}
+  .role.mine{border-left-color:var(--accent)}
+  .role.next{border-left-color:var(--rehab); border-left-style:dashed}
+  .role .k{display:block; margin-bottom:8px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; font-weight:700}
+  .role.notmine .k{color:var(--muted)}
+  .role.mine .k{color:var(--accent)}
+  .role.next .k{color:var(--rehab)}
+  .role p{margin:0; font-size:.95rem; color:var(--muted)}
+  .role ul{margin:8px 0 0; padding-left:18px}
+  .role li{margin:3px 0; font-size:.95rem; color:var(--fg)}
   footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
 </style>
 </head>
@@ -87,7 +99,7 @@
 <div class="wrap">
 
   <header>
-    <p class="eyebrow">Contextual Computing Group · Georgia Tech</p>
+    <p class="eyebrow">Contextual Computing Group (Prof. Thad Starner) · Georgia Tech</p>
     <h1>Passive Haptic Learning Glove</h1>
     <p class="lede">A daily-wearable haptic glove that trains motor skills through <em>passive haptic
     learning</em> — repeated vibrotactile cues on the fingers that teach movement while your attention
@@ -101,6 +113,38 @@
       rehab variant (right) with longer blue RF cables, heat-shrink-reinforced motor joints, and stronger motors.</figcaption></figure>
     <figure><img src="img/glove-2.png" alt="Assembled glove laid flat on a cutting mat">
       <figcaption>The assembled glove laid flat — fingerless shell, wrist velcro strap, and the silicone-cased electronics.</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:48px">My role in this project</h2>
+  <p class="sub">This is a long-running project in the Contextual Computing Group (Prof. Thad Starner) —
+  a lab I contribute to, not my home lab. My part is the <strong>hardware engineering</strong>. Here is
+  what is mine, what is not, and what I will build next.</p>
+  <div class="rolewrap">
+    <div class="role notmine">
+      <span class="k">Not mine — the project &amp; science</span>
+      <p>Passive haptic learning, the studies (including the 2024 PHR paper), the light-up keyboard and
+      web portal, and the original glove and board I started from — 15+ years of work — are the
+      contribution of Prof. Starner's group.</p>
+    </div>
+    <div class="role mine">
+      <span class="k">Mine — the hardware engineering</span>
+      <p>Turning that earlier board into today's wearable, wireless, manufacturable glove:</p>
+      <ul>
+        <li>Flex-rigid board redesign — from an all-flex board with a fabrication flaw; CAD moved KiCad → Altium</li>
+        <li>Wireless bring-up — ESP32 / ESP-IDF firmware with a PWM motor driver</li>
+        <li>Modular finger boards via U.FL connectors — swap one without rebuilding the glove</li>
+        <li>Wearable form — 3D-printed silicone case, sewn motor-pocket straps, and sleeve</li>
+        <li>The rehab board variant — longer RF cables, heat-shrink-reinforced motor joints, stronger motors</li>
+      </ul>
+    </div>
+    <div class="role next">
+      <span class="k">Next — what I'll build</span>
+      <ul>
+        <li><b>Rehab branch:</b> validate heat dissipation, then physical assembly; build the strap that wraps the motors around the residual-limb sleeve</li>
+        <li><b>Piano branch:</b> assemble a fresh glove for the next participant test</li>
+        <li>Continue the hardware iteration — battery reposition, case &amp; LED-window refinements</li>
+      </ul>
+    </div>
   </div>
 
   <h2><span class="n">01</span>Passive haptic learning</h2>

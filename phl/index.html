@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PHL — Passive Haptic Learning Glove</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1c1e; --muted:#5b6168; --line:#e6e8eb;
+    --card:#f7f8fa; --accent:#3b6ea5; --accent-soft:#e8f0f8;
+    --learn:#3b6ea5; --learn-soft:#e8f0f8; --rehab:#2f8f6b; --rehab-soft:#e3f2ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111315; --fg:#e8eaed; --muted:#9aa0a6; --line:#2a2d31;
+           --card:#1a1d20; --accent:#7db0e0; --accent-soft:#1c2a38;
+           --learn:#7db0e0; --learn-soft:#1c2a38; --rehab:#63c39b; --rehab-soft:#15281f; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 22px 88px}
+  header{padding:64px 0 8px}
+  .eyebrow{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 14px}
+  h1{font-size:2.6rem; line-height:1.1; margin:0 0 16px; letter-spacing:-.02em}
+  .lede{font-size:1.22rem; color:var(--muted); margin:0; max-width:37em}
+  figure{margin:38px 0 0}
+  figure img{width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; background:var(--card)}
+  figcaption{font-size:13px; color:var(--muted); margin-top:8px; text-align:center}
+  h2{font-size:1.5rem; margin:56px 0 6px; letter-spacing:-.01em}
+  h2 .n{color:var(--accent); font-weight:600; font-size:.8em; margin-right:.5em}
+  .sub{color:var(--muted); margin:0 0 20px}
+  p{margin:0 0 16px}
+  a{color:var(--accent)}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:600px){ .grid{grid-template-columns:1fr} h1{font-size:2.05rem} .lede{font-size:1.1rem} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .card h3{margin:0 0 6px; font-size:1rem}
+  .card p{margin:0; font-size:.94rem; color:var(--muted)}
+  .callout{background:var(--accent-soft); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:10px; padding:16px 20px; margin:22px 0}
+  .callout p{margin:0; font-size:.98rem}
+  .callout .big{font-size:1.05rem; color:var(--fg)}
+  /* engineering iterations */
+  .iter{list-style:none; counter-reset:it; padding:0; margin:22px 0 0}
+  .iter li{position:relative; padding:0 0 16px 44px; margin:0}
+  .iter li:before{counter-increment:it; content:counter(it); position:absolute; left:0; top:0;
+    width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    border:1px solid var(--accent); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center}
+  .iter li:not(:last-child):after{content:""; position:absolute; left:13.5px; top:30px; bottom:2px; width:1px; background:var(--line)}
+  .iter b{font-weight:600}
+  .iter span{color:var(--muted)}
+  /* branches */
+  .branch{border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:14px 0; background:var(--card)}
+  .branch h3{margin:0 0 4px; font-size:1.2rem}
+  .tag{display:inline-block; font-size:12px; font-weight:600; border-radius:999px; padding:3px 10px; margin-bottom:10px}
+  .tag.learn{color:var(--learn); background:var(--learn-soft)}
+  .tag.rehab{color:var(--rehab); background:var(--rehab-soft)}
+  .status{font-size:.92rem; color:var(--muted); margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+  .status b{color:var(--fg); font-weight:600}
+  /* timeline */
+  .tl{border-left:2px solid var(--line); margin:24px 0 0; padding:0}
+  .tl li{list-style:none; position:relative; padding:0 0 22px 22px}
+  .tl li:before{content:""; position:absolute; left:-7px; top:5px; width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent)}
+  .tl li.rehab:before{border-color:var(--rehab)}
+  .tl .yr{font-weight:700; font-size:.92rem; color:var(--fg); margin-right:8px}
+  .tl .pill{font-size:11px; font-weight:600; border-radius:999px; padding:1px 8px; vertical-align:middle}
+  .tl .pill.learn{color:var(--learn); background:var(--learn-soft)}
+  .tl .pill.rehab{color:var(--rehab); background:var(--rehab-soft)}
+  .tl .ti{display:block; margin:3px 0 1px; font-weight:600}
+  .tl .me{font-size:.86rem; color:var(--muted)}
+  .tl li.now:before{background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft)}
+  .tl li.now .ti{color:var(--accent)}
+  /* gallery */
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px}
+  @media (max-width:600px){ .gallery{grid-template-columns:1fr} }
+  .gallery figure{margin:0}
+  .glabel{font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:34px 0 2px}
+  .cite{font-size:.9rem; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-top:18px}
+  footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Contextual Computing Group · Georgia Tech</p>
+    <h1>Passive Haptic Learning Glove</h1>
+    <p class="lede">A daily-wearable haptic glove that trains motor skills through <em>passive haptic
+    learning</em> — repeated vibrotactile cues on the fingers that teach movement while your attention
+    is elsewhere. The same platform is used both to <strong>teach</strong>, as in learning piano, and
+    to <strong>rehabilitate</strong>.</p>
+  </header>
+
+  <div class="gallery" style="margin-top:38px">
+    <figure><img src="img/finger-boards.jpeg" alt="Assembled per-finger haptic driver boards with U.FL RF connectors">
+      <figcaption>Per-finger driver boards for the current wearable glove, connected via U.FL RF connectors.</figcaption></figure>
+    <figure><img src="img/glove-2.png" alt="Assembled glove laid flat on a cutting mat">
+      <figcaption>The assembled glove laid flat — fingerless shell, wrist velcro strap, and the silicone-cased electronics.</figcaption></figure>
+  </div>
+
+  <h2><span class="n">01</span>Passive haptic learning</h2>
+  <p><strong>Passive Haptic Learning (PHL)</strong> is a method for training motor skills through
+  intensive repetition of vibrotactile stimuli while the user is focused on something else. Worn
+  during everyday activity, the glove quietly buzzes the sequence of finger movements for a piece —
+  a song, a typing pattern — and the body absorbs the motor pattern in the background, with little
+  or no active attention. The approach was pioneered in this lab (PianoTouch, Mobile Music Touch) and
+  extended over the following decade to typing, Braille, Morse code, and stroke rehabilitation.</p>
+  <p>Because many benefits of playing an instrument only come from actually playing it, the current
+  direction is <strong>passive haptic <em>rehearsal</em> (PHR)</strong>: pairing passive stimulation
+  with deliberate, active practice rather than replacing it.</p>
+
+  <div class="callout">
+    <p class="big"><strong>In a two-week, in-the-wild study of 36 participants</strong>, passive
+    haptic rehearsal boosted the piano note-matching learning rate by <strong>49.7%</strong> and let
+    learners reach song mastery about <strong>two days sooner</strong>, while improving recall between
+    active practice sessions.</p>
+  </div>
+
+  <h2><span class="n">02</span>The system</h2>
+  <p class="sub">Three connected parts — the glove (whose board Xinye has been improving), a light-up
+  keyboard, and an online portal that ties them together.</p>
+  <div class="grid">
+    <div class="card"><h3>Daily-wearable glove</h3><p>Per-finger vibration motors on a custom
+      flex-rigid PCB, sequenced by an ESP32 — comfortable enough to wear through everyday tasks, which
+      is what makes passive learning practical.</p></div>
+    <div class="card"><h3>Per-finger actuation</h3><p>One vibration motor per finger, PWM-driven so
+      each finger's cue can be delivered independently.</p></div>
+    <div class="card"><h3>Compute &amp; firmware</h3><p>ESP32 microcontroller running ESP-IDF, with
+      wireless control and a dedicated PWM motor-driver peripheral.</p></div>
+    <div class="card"><h3>Modular interconnect</h3><p>Finger boards attach through U.FL RF connectors,
+      so a single board can be swapped without rebuilding the glove.</p></div>
+    <div class="card"><h3>Wearable shell</h3><p>3D-printed silicone case (Formlabs 40A), sewn
+      motor-pocket straps, and a fabric sleeve that integrate the electronics into a wearable form.</p></div>
+    <div class="card"><h3>Keyboard &amp; portal</h3><p>A Casio keyboard with light-up keys plus an
+      online portal that delivers lessons, tracks performance, and connects the gloves and keyboard.</p></div>
+  </div>
+
+  <h3 style="margin:34px 0 2px; font-size:1.1rem">Engineering iterations</h3>
+  <p class="sub">The science — and an earlier glove design — predate this work. Xinye's role has been
+  to <strong>iterate on the existing board</strong>, improving it across several generations to make
+  it genuinely wearable, wireless, modular, and manufacturable. Each step built on the previous
+  board rather than starting over:</p>
+  <ol class="iter">
+    <li><b>All-flex prototype</b> <span>— surfaced a fabrication flaw: missing through-holes to the fingertip pads.</span></li>
+    <li><b>Flex-rigid redesign</b> <span>— unified rigid-flex stack-up; CAD migrated from KiCad to Altium.</span></li>
+    <li><b>Wireless control</b> <span>— ESP32 / ESP-IDF firmware with a PWM motor-driver peripheral and portal integration.</span></li>
+    <li><b>Modular finger boards</b> <span>— U.FL RF connectors let any single board be swapped without rebuilding the glove.</span></li>
+    <li><b>Wearable form</b> <span>— 3D-printed silicone case, sewn motor-pocket straps, and sleeve for daily and patient wear.</span></li>
+  </ol>
+
+  <h2><span class="n">03</span>Two branches</h2>
+  <p class="sub">One wearable platform, two applications of the same passive vibrotactile stimulation.</p>
+
+  <div class="branch">
+    <span class="tag learn">Teaching</span>
+    <h3>Music learning — passive haptic rehearsal</h3>
+    <p>Learning piano songs by feeling them: the glove passively rehearses the finger sequence
+    between practice sessions, while a light-up keyboard and online portal guide active practice and
+    track progress. This is the branch behind the 2024 in-the-wild study cited above.</p>
+    <p class="status"><b>Status:</b> assembling a fresh glove for an upcoming participant test.</p>
+  </div>
+
+  <div class="branch">
+    <span class="tag rehab">Rehabilitation</span>
+    <h3>Therapy — passive haptic rehabilitation</h3>
+    <p>The same wearable vibrotactile stimulation is applied therapeutically. Prior results from this
+    group include improved hand sensation after spinal-cord injury and post-stroke spasticity relief
+    comparable to or greater than botulinum toxin. The current clinical branch targets
+    <strong>phantom-limb pain</strong>, with a patient-facing mechanical redesign — a professional
+    silicone case, motor-pocket straps, and sleeve — for a real "product feel."</p>
+    <p class="status"><b>Status:</b> validating heat dissipation from the electronics, then moving to
+    physical assembly.</p>
+  </div>
+
+  <h2><span class="n">04</span>A long-running research program</h2>
+  <p class="sub">Passive haptic learning has been studied in this lab for over 15 years, along two
+  intertwined threads — <span style="color:var(--learn);font-weight:600">learning</span> and
+  <span style="color:var(--rehab);font-weight:600">rehabilitation</span>. Each generation has built
+  on the last; the current work carries the hardware into daily, in-the-wild use.</p>
+  <ul class="tl">
+    <li><span class="yr">2008</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1109/ISWC.2008.4911582">PianoTouch</a></span>
+      <span class="me">Huang et al. — the first wearable haptic glove for passively learning piano.</span></li>
+    <li><span class="yr">2010</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1145/1753326.1753443">Mobile Music Touch</a></span>
+      <span class="me">Huang et al., CHI — mobile tactile stimulation for passive piano learning.</span></li>
+    <li class="rehab"><span class="yr">2012</span><span class="pill rehab">Rehab</span>
+      <span class="ti">Mobile Music Touch for passive rehabilitation and learning</span>
+      <span class="me">Starner et al. — extends the glove from teaching to rehabilitation.</span></li>
+    <li><span class="yr">2014</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1145/2559206.2581329">Passive haptic learning of typing &amp; Braille</a></span>
+      <span class="me">Seim et al., CHI — PHL generalizes beyond music to text-entry skills.</span></li>
+    <li><span class="yr">2015</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1109/WHC.2015.7177752">Towards Passive Haptic Learning of piano songs</a></span>
+      <span class="me">Seim et al., World Haptics — quantifies passive learning of full songs.</span></li>
+    <li class="rehab"><span class="yr">2015</span><span class="pill rehab">Rehab</span>
+      <span class="ti"><a href="https://doi.org/10.4108/icst.pervasivehealth.2015.259137">Vibration glove for spinal-cord injury</a></span>
+      <span class="me">Estes et al. — "passive haptic rehabilitation" improves hand sensation after SCI.</span></li>
+    <li><span class="yr">2016</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1145/2971763.2971768">Passive haptic learning of Morse code</a></span>
+      <span class="me">Seim et al. — tactile taps teach rhythmic text entry.</span></li>
+    <li class="rehab"><span class="yr">2020</span><span class="pill rehab">Rehab</span>
+      <span class="ti"><a href="https://doi.org/10.1101/2020.08.20.260000">Wearable stimulation for stroke survivors</a></span>
+      <span class="me">Seim et al. — a wearable vibrotactile glove for hemiplegia and spasticity.</span></li>
+    <li><span class="yr">2021</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1145/3463513">Retention in Passive Haptic Learning of piano songs</a></span>
+      <span class="me">Donchev et al., IMWUT — how well passively-learned songs are retained.</span></li>
+    <li><span class="yr">2022</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.48550/arXiv.2203.12749">Passive Haptic Rehearsal for accelerated piano skill</a></span>
+      <span class="me">Gemicioglu et al. — proposes pairing passive stimulation with active practice.</span></li>
+    <li class="rehab"><span class="yr">2023</span><span class="pill rehab">Rehab</span>
+      <span class="ti"><a href="https://doi.org/10.1016/j.apmr.2023.03.031">Daily stimulation ≥ botulinum toxin for spasticity</a></span>
+      <span class="me">Seim et al., Arch. Phys. Med. Rehabil. — wearable stimulation matches or beats BTX-A in stroke.</span></li>
+    <li class="now"><span class="yr">2024</span><span class="pill learn">Learning</span>
+      <span class="ti"><a href="https://doi.org/10.1145/3699748">Passive Haptic Rehearsal in the Wild</a></span>
+      <span class="me">Gemicioglu et al., IMWUT — the two-week deployment behind this platform (+49.7% learning rate).</span></li>
+    <li class="now"><span class="yr">now</span><span class="pill learn">Learning</span><span class="pill rehab" style="margin-left:4px">Rehab</span>
+      <span class="ti">Current hardware — engineering improvements</span>
+      <span class="me">Xinye's iterations on the existing glove board — flex-rigid, wireless, modular — carrying both threads toward the next studies.</span></li>
+  </ul>
+
+  <h2><span class="n">05</span>Build gallery</h2>
+  <p class="sub">Recent design and assembly work across both branches.</p>
+
+  <p class="glabel">Mechanical integration &amp; enclosure</p>
+  <div class="gallery">
+    <figure><img src="img/design-1.png" alt="Whiteboard sketch of the 3-part mechanical design">
+      <figcaption>Whiteboard design — the 3-part mechanical integration (case · straps · sleeve).</figcaption></figure>
+    <figure><img src="img/design-2.png" alt="Whiteboard sketch of sleeve and motor-pocket layout">
+      <figcaption>Whiteboard design — sleeve and motor-pocket layout.</figcaption></figure>
+    <figure><img src="img/case-cad.png" alt="Rhino CAD model of the silicone case">
+      <figcaption>Silicone case — CAD design in Rhino.</figcaption></figure>
+    <figure><img src="img/case-printed.png" alt="3D-printed silicone case from Formlabs">
+      <figcaption>Silicone case — printed in Formlabs Silicone 40A.</figcaption></figure>
+  </div>
+
+  <p class="glabel">Glove assembly</p>
+  <figure style="max-width:460px; margin-left:auto; margin-right:auto">
+    <img src="img/glove-1.png" alt="Xinye wearing the assembled haptic glove">
+    <figcaption>Xinye wearing the assembled glove — the electronics enclosure sits on the back of the hand.</figcaption>
+  </figure>
+
+  <div class="cite">
+    Current study: T. Gemicioglu, E. Hopper, B. Dwivedi, R. Kulkarni, A. Bhandarkar, P. Rajan, N. Eng,
+    A. Ramanujam, C. Ramey, S. M. Gilliland, C. Mason, C. E. Seim, T. Starner.
+    “Passive Haptic Rehearsal for Augmented Piano Learning in the Wild.”
+    <em>Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.</em> (IMWUT), 2024.
+    <a href="https://doi.org/10.1145/3699748">doi:10.1145/3699748</a>
+  </div>
+
+  <footer>
+    Georgia Tech · Contextual Computing Group — wearable haptics research. Project overview.
+  </footer>
+
+</div>
+</body>
+</html>
